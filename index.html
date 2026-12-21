@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMEN PICTURES — a fictional indie film studio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0D0C;--ink:#181614;--am:#E8A33D;--au:#C9A04A;--cr:#F1E7D2;--mr:#5A1A1F;--d:'Fraunces',Georgia,serif;--b:'Archivo',system-ui,sans-serif;--m:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}html{overflow-x:clip}
+body{background:var(--bg);color:var(--cr);font:400 16px/1.6 var(--b);overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);line-height:1.12;font-weight:800}h2{font-size:clamp(2.1rem,7vw,4.6rem);margin:12px 0 28px}h3{font-size:1.45rem}
+.tc,small{font:400 12px/1.6 var(--m);color:var(--au)}
+section{padding:72px max(20px,calc((100vw - 1180px)/2));scroll-margin-top:60px}
+.btn{display:inline-block;background:var(--am);color:var(--bg);padding:11px 18px;font-weight:600;border:0;border-radius:2px;white-space:nowrap}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(14,13,12,.94)}
+nav b{font:800 1.15rem var(--d)}nav .tc{min-width:11ch}nav .btn{padding:7px 10px;font-size:14px}.links{display:none;gap:22px;font-size:14px}
+#bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--am);transform:scaleX(0);transform-origin:left}
+#pre{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;animation:lift .3s .9s forwards cubic-bezier(.7,0,.2,1)}
+#pre div{width:150px;height:150px;border:2px solid var(--cr);border-radius:50%;display:grid;place-items:center;font:800 4rem var(--d);box-shadow:0 0 0 10px var(--ink),0 0 0 11px var(--au)}
+@keyframes lift{to{transform:translateY(-100%);visibility:hidden}}
+.hero{position:relative;height:100svh;min-height:560px;max-height:900px;overflow:hidden;padding:0}
+.slide,.slide img{position:absolute;inset:0}.slide{overflow:hidden;visibility:hidden}.slide.on{visibility:visible}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,13,12,.2) 35%,var(--bg) 92%);box-shadow:inset 0 0 120px #000;pointer-events:none}
+.head{position:absolute;z-index:2;left:max(20px,calc((100vw - 1180px)/2));right:20px;bottom:84px}
+h1{font-size:clamp(3rem,13.5vw,9rem);line-height:1;margin-bottom:12px;text-transform:uppercase}h1 span{display:block}
+.dots{display:flex;gap:8px;margin-top:16px}.dots button{width:44px;height:24px;background:linear-gradient(var(--cr),var(--cr)) center/100% 3px no-repeat;opacity:.35}.dots button.on{opacity:1}
+.mq{position:absolute;z-index:2;bottom:0;left:0;right:0;overflow:hidden;background:var(--am);color:var(--bg);font:400 13px/36px var(--m);white-space:nowrap}
+.mq div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.morph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}.morph img{position:absolute;inset:0}#poster{opacity:0}
+.feat p{max-width:60ch}.acts{display:grid;gap:22px;margin-top:28px}.acts p span{display:inline}
+#films{background:var(--ink);--acc:#E8A33D}#films h2{color:var(--acc);margin-bottom:12px}
+.tog{display:inline-flex;border:1px solid var(--au);margin-bottom:24px}.tog button{padding:9px 18px}.tog button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.track{display:grid;gap:32px}
+.film .pic{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--c),var(--bg))}
+.film h3{margin:12px 0 4px}.film .pick{margin-top:8px;border:1px solid var(--c);padding:8px 14px}.film.sel .pick{background:var(--c)}.film.sel .pic{outline:2px solid var(--acc)}
+.footage .sel .pic img{animation:kb 9s ease-in-out infinite alternate;animation-play-state:paused}.footage .sel.vis .pic img{animation-play-state:running}
+.footage .pic{box-shadow:0 0 0 1px #000;border-block:14px solid #000}
+@keyframes kb{to{transform:scale(1.18) translate(-3%,-2%)}}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0;background:radial-gradient(circle,var(--cr) 4px,transparent 5px) 0 5px/24px 16px repeat-x,radial-gradient(circle,var(--cr) 4px,transparent 5px) 0 100%/24px 16px repeat-x #000}
+.strip figure{flex:0 0 min(82%,560px);aspect-ratio:16/10;scroll-snap-align:center}
+.crew{display:grid;gap:28px}.card .pic{aspect-ratio:4/5;overflow:hidden;background:var(--ink)}.card img{transition:transform .7s}.card{transition:transform .4s}.card h3{margin-top:12px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--mr)}.nums b{display:block;font:800 clamp(2.6rem,10vw,5rem)/1.1 var(--d);font-variant-numeric:tabular-nums}
+.ticket{position:relative;background:var(--cr);color:var(--bg);max-width:620px;margin:auto;padding:30px 24px}
+.ticket small{color:var(--mr)}.ticket h2{margin:8px 0 14px;font-size:clamp(2rem,7vw,3.4rem)}
+.perf{border-top:3px dashed var(--bg);margin:22px -24px;position:relative}.perf:before,.perf:after{content:"";position:absolute;top:-14px;width:24px;height:24px;border-radius:50%;background:var(--bg);left:-12px}.perf:after{left:auto;right:-12px}
+.ticket input{width:100%;padding:12px;border:2px solid var(--bg);background:#fff;color:#000;margin:6px 0 12px}#msg{min-height:1.6em;font-weight:600;margin-top:8px}
+details{border-bottom:1px solid #3a342c;padding:16px 0;max-width:720px}summary{cursor:pointer;font:500 1.2rem var(--d)}details p{margin-top:10px}
+footer{padding:56px 20px;text-align:center}
+.word{font:800 clamp(3.6rem,21vw,17rem)/1.1 var(--d);background:url(https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-projectionist.webp) 0 50%/34% 100%,url(https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-monsoon.webp) 33% 50%/34% 100%,url(https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-painter.webp) 66% 50%/34% 100%,url(https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-static.webp) 100% 50%/34% 100%;background-color:var(--au);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grain{display:none;position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.07;width:100%;height:100%}
+#cur{display:none;position:fixed;left:-14px;top:-14px;width:28px;height:28px;border:1px solid var(--am);border-radius:50%;z-index:40;pointer-events:none}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}.ln>span{display:block}
+@media(min-width:700px){.grain{display:block}.acts,.crew{grid-template-columns:repeat(3,1fr)}.nums{grid-template-columns:repeat(4,1fr)}.morph{aspect-ratio:16/9}}
+@media(min-width:861px){.links{display:flex}.track{grid-template-columns:repeat(2,1fr)}.pin .track{display:flex;width:max-content}.pin .film{width:min(420px,36vw,46vh)}.pin#films{padding-bottom:24px;min-height:100vh;overflow:hidden}}
+@media(hover:hover) and (pointer:fine){.card:hover img{transform:scale(1.07)}#cur{display:block}}
+@media(prefers-reduced-motion:no-preference){
+.js .ln>span{transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}.js .in .ln>span{transform:none}.js .ln+.ln>span{transition-delay:90ms}
+.js .dev{opacity:0;transition:opacity .9s,filter .9s}.js .dev.in{opacity:1}
+@media(min-width:861px){.js .dev{filter:blur(12px)}.js .dev.in{filter:none}}
+@supports(animation-timeline:scroll()){#bar{animation:bar linear both;animation-timeline:scroll()}@keyframes bar{to{transform:scaleX(1)}}
+.strip,.ticket{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes up{from{transform:translateY(40px)}}
+.head{animation:par linear both;animation-timeline:scroll();animation-range:0 100vh}@keyframes par{to{transform:translateY(-50px)}}}}
+@media(prefers-reduced-motion:reduce){#pre,#cur{display:none}*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="pre" aria-hidden="true"><div id="count">3</div></div>
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+<div id="cur"></div>
+<nav><a href="#top"><b>LUMEN</b></a><span class="tc" id="tc">00:00:00:00</span><span class="links"><a href="#films">Films</a><a href="#crew">Crew</a><a href="#faq">FAQ</a></span><a class="btn mag" href="#book">Book a screening</a><i id="bar"></i></nav>
+<main id="top">
+<section class="hero" id="hero" aria-label="Stills">
+<div class="slide on"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/hero-booth.webp" alt="Projection booth in warm light" fetchpriority="high" width="1600" height="900"></div>
+<div class="slide"><img data-src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-projectionist.webp" alt="Still from The Last Projectionist" width="1600" height="900"></div>
+<div class="slide"><img data-src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-monsoon.webp" alt="Still from Monsoon Letters" width="1600" height="900"></div>
+<div class="head"><h1 class="rv"><span class="ln"><span>Lumen</span></span><span class="ln"><span>Pictures</span></span></h1><p>Small films, made with patient light in Dhaka.</p><div class="dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></div>
+<div class="mq" aria-hidden="true"><div id="mq">35MM · DOLBY ATMOS · EST. 2026 · DHAKA · </div></div>
+</section>
+
+<section class="feat">
+<span class="tc">TC 00:00:30:00 — FEATURE</span>
+<h2 class="rv"><span class="ln"><span>The Last</span></span><span class="ln"><span>Projectionist</span></span></h2>
+<div class="morph" id="morph"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-projectionist.webp" id="still" alt="The projectionist at work" loading="lazy" decoding="async" width="1600" height="900"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/poster-projectionist.webp" id="poster" alt="" loading="lazy" decoding="async" width="800" height="1200"></div>
+<p style="margin-top:20px">An old projectionist has one week before his cinema closes. He decides to run one last reel for an audience of anyone who will come.</p>
+<div class="acts"><div><h3>The notice</h3><p class="ink">A letter arrives. The hall will shut on Friday, and nobody has told the town.</p></div><div><h3>The search</h3><p class="ink">He hunts for a lost reel and finds the people who once filled the seats.</p></div><div><h3>The last show</h3><p class="ink">The lamp warms up. For two hours, the room is full again.</p></div></div>
+</section>
+
+<section id="films">
+<span class="tc">TC 00:01:12:00 — FILMS</span>
+<h2 class="rv"><span class="ln"><span>Four films</span></span></h2>
+<div class="tog" role="group" aria-label="View"><button aria-pressed="true">Poster</button><button aria-pressed="false">Footage</button></div>
+<div class="track" id="track">
+<article class="film sel" style="--c:#E8A33D"><div class="pic dev"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-projectionist.webp" alt="" loading="lazy" decoding="async" width="1600" height="900"></div><h3>The Last Projectionist</h3><small>Drama, 98 min</small><br><button class="pick" aria-pressed="true">Select film</button></article>
+<article class="film" style="--c:#3FA7A0"><div class="pic dev"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-monsoon.webp" alt="" loading="lazy" decoding="async" width="1600" height="900"></div><h3>Monsoon Letters</h3><small>Romance, 104 min</small><br><button class="pick" aria-pressed="false">Select film</button></article>
+<article class="film" style="--c:#A8404A"><div class="pic dev"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-painter.webp" alt="" loading="lazy" decoding="async" width="1600" height="900"></div><h3>The Rickshaw Painter</h3><small>Fantasy, 111 min</small><br><button class="pick" aria-pressed="false">Select film</button></article>
+<article class="film" style="--c:#8796A8"><div class="pic dev"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-static.webp" alt="" loading="lazy" decoding="async" width="1600" height="900"></div><h3>Static</h3><small>Thriller, 92 min</small><br><button class="pick" aria-pressed="false">Select film</button></article>
+</div></section>
+
+<section>
+<span class="tc">TC 00:02:05:00 — STILLS</span>
+<h2 class="rv"><span class="ln"><span>On the strip</span></span></h2>
+<div class="strip" id="strip" tabindex="0" aria-label="Film stills, scroll sideways">
+<figure><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-projectionist.webp" alt="The Last Projectionist" loading="lazy" decoding="async" width="1600" height="900"></figure><figure><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-monsoon.webp" alt="Monsoon Letters" loading="lazy" decoding="async" width="1600" height="900"></figure><figure><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-painter.webp" alt="The Rickshaw Painter" loading="lazy" decoding="async" width="1600" height="900"></figure><figure><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/film-static.webp" alt="Static" loading="lazy" decoding="async" width="1600" height="900"></figure></div>
+<p class="tc" id="frame">FRAME 01 / 04</p>
+</section>
+
+<section id="crew">
+<span class="tc">TC 00:02:40:00 — CREW</span>
+<h2 class="rv"><span class="ln"><span>Three people</span></span></h2>
+<div class="crew">
+<article class="card"><div class="pic"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/crew-director.webp" alt="Arif Chowdhury" loading="lazy" decoding="async" width="800" height="1000"></div><h3>Arif Chowdhury</h3><small>Director</small><p>Likes long takes and short speeches.</p></article>
+<article class="card"><div class="pic"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/crew-cinematographer.webp" alt="Maya Sen" loading="lazy" decoding="async" width="800" height="1000"></div><h3>Maya Sen</h3><small>Cinematographer</small><p>Waits for the light instead of forcing it.</p></article>
+<article class="card"><div class="pic"><img src="https://sajidmahmud24k-ai.github.io/lumen-pictures-portfolio/assets/crew-editor.webp" alt="Rafiul Islam" loading="lazy" decoding="async" width="800" height="1000"></div><h3>Rafiul Islam</h3><small>Editor</small><p>Cuts until only the feeling is left.</p></article>
+</div></section>
+
+<section class="nums" id="nums"><div><b data-n="4">4</b>films</div><div><b data-n="3">3</b>crew</div><div><b data-n="24">24</b>frames per second</div><div><b data-n="2026">2026</b>founded</div></section>
+
+<section id="book"><div class="ticket"><small>TC 00:03:10:00 — ADMIT ONE</small><h2>Book a screening</h2><p>Tell us where to send the details.</p><div class="perf"></div>
+<form id="form" novalidate><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required><button class="btn mag">Request screening</button><p id="msg" role="status"></p></form><p>This is a demo. Nothing is sent or saved.</p></div></section>
+
+<section id="faq"><span class="tc">TC 00:03:30:00 — FAQ</span><h2 class="rv"><span class="ln"><span>Questions</span></span></h2>
+<details><summary>Is LUMEN PICTURES a real studio?</summary><p>No. It is a fictional concept made to show web design work.</p></details>
+<details><summary>Can I watch these films?</summary><p>No. The films and the crew are invented.</p></details>
+<details><summary>Does the booking form work?</summary><p>It checks the email format only. Nothing leaves your device.</p></details></section>
+</main>
+<footer><div class="word">LUMEN</div><p>A fictional studio concept.</p><p><a class="btn mag" href="#top">Back to top</a></p></footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let n=3;const c=setInterval(()=>{if(--n)$('#count').textContent=n;else clearInterval(c)},300);
+$('#mq').textContent=$('#mq').textContent.repeat(8);
+if('IntersectionObserver' in window){
+document.documentElement.classList.add('js');
+const once=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');once.unobserve(e.target)}}),{threshold:.2});
+$$('.rv,.dev').forEach(e=>once.observe(e));
+const vis=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)));
+$$('.film,#hero').forEach(e=>vis.observe(e));
+}
+const t0=performance.now(),p=v=>String(v).padStart(2,'0');
+setInterval(()=>{const f=Math.floor((performance.now()-t0)*.024),s=Math.floor(f/24);$('#tc').textContent=[s/3600|0,(s/60|0)%60,s%60,f%24].map(p).join(':')},still?1000:42);
+$$('.tog button').forEach((b,i)=>b.onclick=()=>{$('#films').classList.toggle('footage',i===1);$$('.tog button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j))});
+$$('.film').forEach(f=>f.querySelector('.pick').onclick=()=>{$$('.film').forEach(x=>{x.classList.toggle('sel',x===f);x.querySelector('.pick').setAttribute('aria-pressed',x===f)});$('#films').style.setProperty('--acc',f.style.getPropertyValue('--c'))});
+const strip=$('#strip');strip.addEventListener('scroll',()=>{const max=strip.scrollWidth-strip.clientWidth;$('#frame').textContent='FRAME 0'+(1+Math.round(strip.scrollLeft/max*3||0))+' / 04'},{passive:true});
+$('#form').onsubmit=e=>{e.preventDefault();const i=$('#email'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim());i.setAttribute('aria-invalid',!ok);$('#msg').textContent=ok?'Screening request checked. This demo sends nothing.':'Enter an email like name@example.com.';if(!ok)i.focus()};
+
+const slides=$$('.slide'),dots=$$('.dots button'),hero=$('#hero');let cur=0,hold=0;
+function go(k){if(k===cur)return;const a=slides[cur],b=slides[k],img=b.querySelector('img');if(img.dataset.src){img.src=img.dataset.src;delete img.dataset.src}
+slides.forEach(s=>{s.classList.remove('on');s.style.zIndex=0;if(window.gsap){gsap.killTweensOf([s,s.firstElementChild]);gsap.set([s,s.firstElementChild],{xPercent:0})}});
+a.classList.add('on');b.classList.add('on');b.style.zIndex=1;cur=k;dots.forEach((d,j)=>d.classList.toggle('on',j===k));
+if(window.gsap&&!still){gsap.fromTo(b,{xPercent:100},{xPercent:0,duration:1.1,ease:'expo.inOut',onComplete:()=>a!==slides[cur]&&a.classList.remove('on')});gsap.fromTo(img,{xPercent:-50},{xPercent:0,duration:1.1,ease:'expo.inOut'})}else a.classList.remove('on')}
+dots.forEach((d,i)=>d.onclick=()=>{hold=Date.now()+10000;go(i)});
+hero.addEventListener('pointerdown',()=>hold=Date.now()+10000);
+if(!still)setInterval(()=>{if(!document.hidden&&Date.now()>hold&&!hero.matches(':focus-within')&&(!document.documentElement.classList.contains('js')||hero.classList.contains('vis')))go((cur+1)%3)},5000);
+
+const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)});
+const cdn='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
+addEventListener('load',async()=>{if(still)return;
+try{await load(cdn+'gsap.min.js');await load(cdn+'ScrollTrigger.min.js')}catch(e){return}
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});gsap.ticker.lagSmoothing(0);
+const mm=gsap.matchMedia();
+mm.add('(min-width:861px) and (min-height:640px)',()=>{const s=$('#films'),t=$('#track');s.classList.add('pin');
+const dist=()=>Math.max(0,t.scrollWidth-t.parentElement.clientWidth+2*parseFloat(getComputedStyle(s).paddingLeft));
+gsap.to(t,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:s,start:'top top',end:()=>'+='+Math.min(dist(),innerHeight),pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+return()=>s.classList.remove('pin')});
+const m={trigger:'#morph',start:'top 65%',end:'center 35%',scrub:true};
+gsap.fromTo('#poster',{opacity:1,scale:1},{opacity:0,scale:1.25,ease:'none',scrollTrigger:m});
+gsap.fromTo('#still',{scale:1.2},{scale:1,ease:'none',scrollTrigger:m});
+$$('.ink').forEach(el=>{el.innerHTML=el.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');gsap.fromTo(el.children,{opacity:.2},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 85%',end:'bottom 55%',scrub:true}})});
+ScrollTrigger.create({trigger:'#nums',start:'top 85%',once:true,onEnter:()=>$$('[data-n]').forEach(b=>{const end=+b.dataset.n,o={v:end>100?2000:0};gsap.to(o,{v:end,duration:1.2,ease:'power3.out',onUpdate:()=>b.textContent=Math.round(o.v)})})});
+if(fine){
+const x=gsap.quickTo('#cur','x',{duration:.25}),y=gsap.quickTo('#cur','y',{duration:.25});gsap.set('#cur',{x:-50,y:-50});addEventListener('pointermove',e=>{x(e.clientX);y(e.clientY)});
+const tilt=(q,fn)=>$$(q).forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();gsap.to(el,fn((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5,r))});el.addEventListener('pointerleave',()=>gsap.to(el,{x:0,y:0,rotationX:0,rotationY:0,duration:.8,ease:'elastic.out(1,.5)'}))});
+tilt('.mag',(a,b,r)=>({x:a*r.width*.3,y:b*r.height*.3,duration:.3}));
+tilt('.card',(a,b)=>({rotationY:a*9,rotationX:-b*9,transformPerspective:800,duration:.3}));
+$$('.card').forEach(e=>e.style.transition='none');
+try{await load('https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js');const l=new Lenis({lerp:.09});$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();l.scrollTo(a.getAttribute('href'))}));l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000))}catch(e){}
+}
+ScrollTrigger.refresh();
+});
+})();
+</script></body></html>
