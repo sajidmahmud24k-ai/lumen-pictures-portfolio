@@ -41,3 +41,14 @@ A fictional indie film studio portfolio site, built as a portfolio demo. The who
 - **STATIC** — Thriller · 92 min
 
 Built by Sajid Mahmud as an animated-portfolio demo (Subject 2 — Movie).
+
+## Folder guide
+
+- `index.html` — the whole site (HTML + CSS + JS in one file, no build step)
+- `assets/` — the 9 WebP stills the page uses: `hero-booth.webp` (hero),
+  `poster-projectionist.webp` + `film-*.webp` (the 4 fictional films),
+  `crew-*.webp` (the 3 crew portraits)
+- `README.md` — this file
+
+Nothing else is needed to run the site; GitHub Pages serves `index.html`
+and `assets/` as-is.
